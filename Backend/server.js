@@ -13,15 +13,18 @@ const io = new Server(server, {
 })
 
 io.on("connection", (socket) => {
+
     console.log("User connected")
 
     socket.on("join-room", (roomId) => {
         socket.join(roomId)
+        console.log("User joined room:", roomId)
     })
 
     socket.on("code-change", ({ roomId, code }) => {
         socket.to(roomId).emit("code-update", code)
     })
+
 })
 
 server.listen(5000, () => {
